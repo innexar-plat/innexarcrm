@@ -22,14 +22,13 @@ import { useAtomStateValue } from '@/ui/utilities/state/jotai/hooks/useAtomState
 import { useSetAtomState } from '@/ui/utilities/state/jotai/hooks/useSetAtomState';
 
 import { isAppEffectRedirectEnabledState } from '@/app/states/isAppEffectRedirectEnabledState';
+import { useSignUpInNewWorkspace } from '@/auth/sign-in-up/hooks/useSignUpInNewWorkspace';
 import { availableWorkspacesState } from '@/auth/states/availableWorkspacesState';
 import { currentUserState } from '@/auth/states/currentUserState';
 import { currentUserWorkspaceState } from '@/auth/states/currentUserWorkspaceState';
 import { currentWorkspaceMemberState } from '@/auth/states/currentWorkspaceMemberState';
 import { currentWorkspaceMembersState } from '@/auth/states/currentWorkspaceMembersState';
 import { currentWorkspaceState } from '@/auth/states/currentWorkspaceState';
-import { useSignUpInNewWorkspace } from '@/auth/sign-in-up/hooks/useSignUpInNewWorkspace';
-import { useReloadWorkspaceMetadata } from '@/metadata-store/hooks/useReloadWorkspaceMetadata';
 import { lastAuthenticatedMethodState } from '@/auth/states/lastAuthenticatedMethodState';
 import { loginTokenState } from '@/auth/states/loginTokenState';
 import {
@@ -37,7 +36,6 @@ import {
   signInUpStepState,
 } from '@/auth/states/signInUpStepState';
 import { workspacePublicDataState } from '@/auth/states/workspacePublicDataState';
-import { coreViewsState } from '@/views/states/coreViewState';
 import { type BillingCheckoutSession } from '@/auth/types/billingCheckoutSession.type';
 import {
   countAvailableWorkspaces,
@@ -52,16 +50,18 @@ import { useOrigin } from '@/domain-manager/hooks/useOrigin';
 import { useRedirect } from '@/domain-manager/hooks/useRedirect';
 import { useRedirectToWorkspaceDomain } from '@/domain-manager/hooks/useRedirectToWorkspaceDomain';
 import { domainConfigurationState } from '@/domain-manager/states/domainConfigurationState';
+import { useReloadWorkspaceMetadata } from '@/metadata-store/hooks/useReloadWorkspaceMetadata';
 import { sseClientState } from '@/sse-db-event/states/sseClientState';
 import { useLoadCurrentUser } from '@/users/hooks/useLoadCurrentUser';
+import { coreViewsState } from '@/views/states/coreViewState';
 import { workspaceAuthProvidersState } from '@/workspace/states/workspaceAuthProvidersState';
 import { i18n } from '@lingui/core';
+import { useStore } from 'jotai';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { SOURCE_LOCALE } from 'twenty-shared/translations';
 import { isDefined } from 'twenty-shared/utils';
 import { cookieStorage } from '~/utils/cookie-storage';
 import { getWorkspaceUrl } from '~/utils/getWorkspaceUrl';
-import { useStore } from 'jotai';
 
 export const useAuth = () => {
   const store = useStore();
@@ -417,13 +417,21 @@ export const useAuth = () => {
   );
 
   const handleCredentialsSignUp = useCallback(
-    async (email: string, password: string, captchaToken?: string) => {
+    async (
+      email: string,
+      password: string,
+      captchaToken?: string,
+      companyName?: string,
+      phone?: string,
+    ) => {
       const signUpResult = await signUp({
         variables: {
           email,
           password,
           captchaToken,
           locale: i18n.locale ?? SOURCE_LOCALE,
+          companyName,
+          phone,
         },
       });
 
@@ -487,6 +495,8 @@ export const useAuth = () => {
       workspacePersonalInviteToken,
       captchaToken,
       verifyEmailRedirectPath,
+      companyName,
+      phone,
     }: {
       email: string;
       password: string;
@@ -494,6 +504,8 @@ export const useAuth = () => {
       workspacePersonalInviteToken?: string;
       captchaToken?: string;
       verifyEmailRedirectPath?: string;
+      companyName?: string;
+      phone?: string;
     }) => {
       const signUpInWorkspaceResult = await signUpInWorkspace({
         variables: {
@@ -503,6 +515,8 @@ export const useAuth = () => {
           workspacePersonalInviteToken,
           captchaToken,
           locale: i18n.locale ?? SOURCE_LOCALE,
+          companyName,
+          phone,
           ...(workspacePublicData?.id
             ? { workspaceId: workspacePublicData.id }
             : {}),

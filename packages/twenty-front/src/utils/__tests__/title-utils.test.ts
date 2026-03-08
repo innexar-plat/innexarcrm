@@ -47,7 +47,7 @@ describe('title-utils', () => {
     expect(getPageTitleFromPath('/settings/general')).toBe(
       'General - Settings',
     );
-    expect(getPageTitleFromPath('/')).toBe('Twenty');
+    expect(getPageTitleFromPath('/')).toBe('CRM - Início');
     expect(getPageTitleFromPath('/random')).toBe('Twenty');
   });
 });

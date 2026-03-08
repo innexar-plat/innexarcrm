@@ -25,10 +25,14 @@ export type SignInUpNewUserPayload = {
   passwordHash?: string | null;
   locale?: keyof typeof APP_LOCALES | null;
   isEmailAlreadyVerified?: boolean;
+  companyName?: string | null;
+  phone?: string | null;
 };
 
 export type PartialUserWithPicture = {
   picture?: string;
+  companyName?: string;
+  phone?: string;
 } & Partial<UserEntity>;
 
 export type ExistingUserOrNewUser = {

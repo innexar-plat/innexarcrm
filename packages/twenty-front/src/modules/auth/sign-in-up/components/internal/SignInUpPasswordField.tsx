@@ -38,6 +38,52 @@ export const SignInUpPasswordField = ({
         damping: 35,
       }}
     >
+      {signInUpMode === SignInUpMode.SignUp && (
+        <Controller
+          name="companyName"
+          control={form.control}
+          render={({
+            field: { onChange, onBlur, value },
+            fieldState: { error },
+          }) => (
+            <StyledInputContainer>
+              <SettingsTextInput
+                instanceId="sign-in-up-company-name"
+                value={value as string}
+                type="text"
+                placeholder={t`Company Name`}
+                onBlur={onBlur}
+                onChange={onChange}
+                error={showErrors ? error?.message : undefined}
+                fullWidth
+              />
+            </StyledInputContainer>
+          )}
+        />
+      )}
+      {signInUpMode === SignInUpMode.SignUp && (
+        <Controller
+          name="phone"
+          control={form.control}
+          render={({
+            field: { onChange, onBlur, value },
+            fieldState: { error },
+          }) => (
+            <StyledInputContainer>
+              <SettingsTextInput
+                instanceId="sign-in-up-phone"
+                value={value as string}
+                type="tel"
+                placeholder={t`Phone Number (e.g. +55 11 99999-9999)`}
+                onBlur={onBlur}
+                onChange={onChange}
+                error={showErrors ? error?.message : undefined}
+                fullWidth
+              />
+            </StyledInputContainer>
+          )}
+        />
+      )}
       <Controller
         name="password"
         control={form.control}
@@ -49,7 +95,7 @@ export const SignInUpPasswordField = ({
             <SettingsTextInput
               instanceId="sign-in-up-password"
               autoFocus
-              value={value}
+              value={value as string}
               type="password"
               placeholder={t`Password`}
               onBlur={onBlur}

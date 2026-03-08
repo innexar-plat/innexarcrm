@@ -29,4 +29,14 @@ export class UserCredentialsInput {
   @IsString()
   @IsOptional()
   verifyEmailRedirectPath?: string;
+
+  @Field(() => String, { nullable: true })
+  @IsString()
+  @IsOptional()
+  companyName?: string;
+
+  @Field(() => String, { nullable: true })
+  @IsString()
+  @IsOptional()
+  phone?: string;
 }

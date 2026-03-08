@@ -1,5 +1,5 @@
-import { gql } from '@apollo/client';
 import * as Apollo from '@apollo/client';
+import { gql } from '@apollo/client';
 export type Maybe<T> = T | null;
 export type InputMaybe<T> = Maybe<T>;
 export type Exact<T extends { [key: string]: unknown }> = { [K in keyof T]: T[K] };
@@ -5994,6 +5994,8 @@ export type SignUpMutationVariables = Exact<{
   captchaToken?: InputMaybe<Scalars['String']>;
   locale?: InputMaybe<Scalars['String']>;
   verifyEmailRedirectPath?: InputMaybe<Scalars['String']>;
+  companyName?: InputMaybe<Scalars['String']>;
+  phone?: InputMaybe<Scalars['String']>;
 }>;
 
 
@@ -6013,6 +6015,8 @@ export type SignUpInWorkspaceMutationVariables = Exact<{
   workspaceId?: InputMaybe<Scalars['UUID']>;
   locale?: InputMaybe<Scalars['String']>;
   verifyEmailRedirectPath?: InputMaybe<Scalars['String']>;
+  companyName?: InputMaybe<Scalars['String']>;
+  phone?: InputMaybe<Scalars['String']>;
 }>;
 
 

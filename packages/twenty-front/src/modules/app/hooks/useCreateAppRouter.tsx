@@ -4,7 +4,6 @@ import { SettingsRoutes } from '@/app/components/SettingsRoutes';
 import { VerifyLoginTokenEffect } from '@/auth/components/VerifyLoginTokenEffect';
 
 import { VerifyEmailEffect } from '@/auth/components/VerifyEmailEffect';
-import indexAppPath from '@/navigation/utils/indexAppPath';
 import { BlankLayout } from '@/ui/layout/page/components/BlankLayout';
 import { DefaultLayout } from '@/ui/layout/page/components/DefaultLayout';
 import { AppPath } from 'twenty-shared/types';
@@ -100,6 +99,12 @@ const NotFound = lazy(() =>
   })),
 );
 
+const LandingOrRedirect = lazy(() =>
+  import('~/pages/landing/LandingOrRedirect').then((module) => ({
+    default: module.LandingOrRedirect,
+  })),
+);
+
 export const useCreateAppRouter = (
   isFunctionSettingsEnabled?: boolean,
   isAdminPageEnabled?: boolean,
@@ -112,6 +117,16 @@ export const useCreateAppRouter = (
         // to set scroll position before the page is rendered
         loader={async () => Promise.resolve(null)}
       >
+        <Route path={AppPath.Index} element={<BlankLayout />}>
+          <Route
+            index
+            element={
+              <LazyRoute>
+                <LandingOrRedirect />
+              </LazyRoute>
+            }
+          />
+        </Route>
         <Route element={<DefaultLayout />}>
           <Route path={AppPath.Verify} element={<VerifyLoginTokenEffect />} />
           <Route path={AppPath.VerifyEmail} element={<VerifyEmailEffect />} />
@@ -203,7 +218,6 @@ export const useCreateAppRouter = (
               </LazyRoute>
             }
           />
-          <Route path={indexAppPath.getIndexAppPath()} element={<></>} />
           <Route
             path={AppPath.RecordIndexPage}
             element={

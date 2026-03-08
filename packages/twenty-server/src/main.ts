@@ -43,6 +43,9 @@ const bootstrap = async () => {
   const logger = app.get(LoggerService);
   const twentyConfigService = app.get(TwentyConfigService);
 
+  // Trust X-Forwarded-* when behind Traefik/reverse proxy (redirects and URLs use correct host)
+  app.set('trust proxy', 1);
+
   app.use(session(getSessionStorageOptions(twentyConfigService)));
 
   // Apply class-validator container so that we can use injection in validators

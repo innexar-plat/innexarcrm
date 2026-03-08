@@ -11,8 +11,8 @@ import {
 } from '@/auth/states/signInUpStepState';
 import { PASSWORD_REGEX } from '@/auth/utils/passwordRegex';
 import { isDeveloperDefaultSignInPrefilledState } from '@/client-config/states/isDeveloperDefaultSignInPrefilledState';
-import { isDefined } from 'twenty-shared/utils';
 import { useAtomStateValue } from '@/ui/utilities/state/jotai/hooks/useAtomStateValue';
+import { isDefined } from 'twenty-shared/utils';
 
 const makeValidationSchema = (signInUpStep: SignInUpStep) =>
   z
@@ -22,6 +22,14 @@ const makeValidationSchema = (signInUpStep: SignInUpStep) =>
         .string()
         .trim()
         .pipe(z.email({ error: t`Email must be a valid email` })),
+      companyName:
+        signInUpStep === SignInUpStep.Password
+          ? z.string().min(1, t`Company name is required`)
+          : z.string().optional(),
+      phone:
+        signInUpStep === SignInUpStep.Password
+          ? z.string().min(1, t`Phone number is required`)
+          : z.string().optional(),
       password:
         signInUpStep === SignInUpStep.Password
           ? z

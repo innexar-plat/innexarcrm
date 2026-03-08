@@ -7,6 +7,8 @@ export const SIGN_UP = gql`
     $captchaToken: String
     $locale: String
     $verifyEmailRedirectPath: String
+    $companyName: String
+    $phone: String
   ) {
     signUp(
       email: $email
@@ -14,6 +16,8 @@ export const SIGN_UP = gql`
       captchaToken: $captchaToken
       locale: $locale
       verifyEmailRedirectPath: $verifyEmailRedirectPath
+      companyName: $companyName
+      phone: $phone
     ) {
       availableWorkspaces {
         ...AvailableWorkspacesFragment

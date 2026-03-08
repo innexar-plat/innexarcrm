@@ -10,6 +10,8 @@ export const SIGN_UP_IN_WORKSPACE = gql`
     $workspaceId: UUID
     $locale: String
     $verifyEmailRedirectPath: String
+    $companyName: String
+    $phone: String
   ) {
     signUpInWorkspace(
       email: $email
@@ -20,6 +22,8 @@ export const SIGN_UP_IN_WORKSPACE = gql`
       workspaceId: $workspaceId
       locale: $locale
       verifyEmailRedirectPath: $verifyEmailRedirectPath
+      companyName: $companyName
+      phone: $phone
     ) {
       loginToken {
         ...AuthTokenFragment

@@ -1,11 +1,11 @@
 import { ArgsType, Field } from '@nestjs/graphql';
 
 import {
-  IsEmail,
-  IsNotEmpty,
-  IsOptional,
-  IsString,
-  IsUUID,
+    IsEmail,
+    IsNotEmpty,
+    IsOptional,
+    IsString,
+    IsUUID,
 } from 'class-validator';
 import { type APP_LOCALES } from 'twenty-shared/translations';
 
@@ -52,4 +52,14 @@ export class SignUpInput {
   @IsString()
   @IsOptional()
   verifyEmailRedirectPath?: string;
+
+  @Field(() => String, { nullable: true })
+  @IsString()
+  @IsOptional()
+  companyName?: string;
+
+  @Field(() => String, { nullable: true })
+  @IsString()
+  @IsOptional()
+  phone?: string;
 }

@@ -1,16 +1,16 @@
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
 import { styled } from '@linaria/react';
 import { IconBook, IconChevronDown, IconRobotFace } from '@tabler/icons-react';
+import { useEffect, useRef, useState } from 'react';
 
 import { ExternalArrow, GithubIcon } from '@/app/_components/ui/icons/SvgIcons';
 import { CallToAction } from '@/app/_components/ui/layout/header/callToAction';
 import {
-  DesktopNav,
-  LinkList,
-  ListItem,
-  LogoContainer,
+    DesktopNav,
+    LinkList,
+    ListItem,
+    LogoContainer,
 } from '@/app/_components/ui/layout/header/styled';
 import { Logo } from '@/app/_components/ui/layout/Logo';
 import { Theme } from '@/app/_components/ui/theme/theme';
@@ -120,7 +120,7 @@ export const HeaderDesktop = ({ numberOfStars }: Props) => {
       </LogoContainer>
       <LinkList>
         <ListItem href="/story">Story</ListItem>
-        <ListItem href="/pricing">Pricing</ListItem>
+        <ListItem href="/planos">Planos</ListItem>
         <ListItem href="/releases">Releases</ListItem>
         <Dropdown
           ref={dropdownRef}
