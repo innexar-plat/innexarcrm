@@ -10247,8 +10247,8 @@ __metadata:
   linkType: hard
 
 "@markdoc/markdoc@npm:^0.5.1":
-  version: 0.5.1
-  resolution: "@markdoc/markdoc@npm:0.5.1"
+  version: 0.5.5
+  resolution: "@markdoc/markdoc@npm:0.5.5"
   dependencies:
     "@types/linkify-it": "npm:^3.0.1"
     "@types/markdown-it": "npm:12.2.3"
@@ -10265,7 +10265,7 @@ __metadata:
       optional: true
     react:
       optional: true
-  checksum: 10c0/cbbfa2454f730316007517cf948023612b876a77bfd62ddb396df95bcf16aafec1d93bc9fc5d9cec3267b3eb4693777783b164baa0d6174dc3f4cf062544cd0a
+  checksum: 10c0/ec70f333223a877f29a72c945fbb4fb75c1a272a75cc987cf0f48900983549bae989ca76146407b26098518c101c5f4f80f445910bda5abf9e86f302c04118ce
   languageName: node
   linkType: hard
 
